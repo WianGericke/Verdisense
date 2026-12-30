@@ -21,6 +21,15 @@ def test_non_numeric_temperature_is_rejected():
     assert result == "Sensor value invalid"
 
 
+def test_out_of_range_temperature_is_blanked():
+    result = parse_line("plant-1,48213,57,400,43,320,2140,0\n")
+
+    assert isinstance(result, Reading)
+    assert result.temp_c is None
+    assert result.hum_pct == 43.0
+    assert result.rejected == ["temp_c"]
+
+
 def test_good_line_is_accepted():
     line = "plant-1,48213,57,21.0,43,320,2140,0\n"
 
